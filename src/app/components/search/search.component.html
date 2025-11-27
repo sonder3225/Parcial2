@@ -1,0 +1,51 @@
+<h1>Buscando: <small> {{ termino }} </small></h1>
+<hr>
+<form class="mb-3" (submit)="doSearch(terminoInput, selectedUniverses); $event.preventDefault();">
+  <div class="d-flex align-items-center">
+    <input [(ngModel)]="terminoInput" name="q" class="form-control me-2" type="search" placeholder="Buscar por nombre o alias" aria-label="Search">
+    <div class="me-2">
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="checkbox" id="s-all" [checked]="selectedUniverses.length === 0" (change)="selectedUniverses = []">
+        <label class="form-check-label" for="s-all">Todos</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="checkbox" id="s-marvel" [checked]="selectedUniverses.includes('marvel')" (change)="onToggleSel('marvel',$event)">
+        <label class="form-check-label" for="s-marvel">Marvel</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="checkbox" id="s-dc" [checked]="selectedUniverses.includes('dc')" (change)="onToggleSel('dc',$event)">
+        <label class="form-check-label" for="s-dc">DC</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="checkbox" id="s-avengers" [checked]="selectedUniverses.includes('avengers')" (change)="onToggleSel('avengers',$event)">
+        <label class="form-check-label" for="s-avengers">Avengers</label>
+      </div>
+      <div class="form-check form-check-inline ms-3">
+        <input class="form-check-input" type="radio" id="s-none" name="sortPage" [checked]="sortMode === ''" (change)="onSetSort('')">
+        <label class="form-check-label" for="s-none">Sin ordenar</label>
+      </div>
+      <div class="form-check form-check-inline ms-2">
+        <input class="form-check-input" type="radio" id="s-az" name="sortPage" [checked]="sortMode === 'az'" (change)="onSetSort('az')">
+        <label class="form-check-label" for="s-az">Ordenar A → Z</label>
+      </div>
+      <div class="form-check form-check-inline ms-2">
+        <input class="form-check-input" type="radio" id="s-rating" name="sortPage" [checked]="sortMode === 'rating'" (change)="onSetSort('rating')">
+        <label class="form-check-label" for="s-rating">Ordenar por rating</label>
+      </div>
+      <div class="form-check form-check-inline ms-3">
+        <input class="form-check-input" type="checkbox" id="s-powers" [checked]="sortPowers" (change)="onToggleSortPowers($event)">
+        <label class="form-check-label" for="s-powers">Organizar por poderes (A → Z)</label>
+      </div>
+    </div>
+    <button class="btn btn-outline-primary" type="submit">Buscar</button>
+  </div>
+</form>
+
+<section class="row animated fadeIn fast" *ngIf="results.length == 0 && termino">
+ <article class="col">
+   <h2>NO EXISTEN RESULTADO PARA EL TERMINO: {{ termino }}</h2>
+ </article>
+</section>
+<section class="row">
+  <app-heroe-tarjeta *ngFor="let res of results" [heroe]="res.item" [index]="res.idx" [ruta]="res.ruta" class="col-3"></app-heroe-tarjeta>
+</section>

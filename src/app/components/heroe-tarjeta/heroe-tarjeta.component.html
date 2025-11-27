@@ -1,0 +1,36 @@
+<div class="card animated fadeIn fast">
+  <img [src]="heroe.img" class="card-img-top" [alt]="heroe.nombre" loading="lazy" decoding="async">
+  <div class="card-body">
+    <h5 class="card-title">{{ heroe.nombre }}</h5>
+    <p class="card-text"> {{ heroe.bio }}</p>
+    <div *ngIf="heroe.metricas" class="mt-2 small">
+      <div>Fuerza:
+        <span *ngFor="let f of filledStars(heroe.metricas?.fuerza); let i = index">
+          <span [class.text-warning]="f">{{ f ? '★' : '☆' }}</span>
+        </span>
+        <small class="text-muted"> ({{ heroe.metricas?.fuerza }})</small>
+      </div>
+      <div>Velocidad:
+        <span *ngFor="let f of filledStars(heroe.metricas?.velocidad); let i = index">
+          <span [class.text-warning]="f">{{ f ? '★' : '☆' }}</span>
+        </span>
+        <small class="text-muted"> ({{ heroe.metricas?.velocidad }})</small>
+      </div>
+      <div>Inteligencia:
+        <span *ngFor="let f of filledStars(heroe.metricas?.inteligencia); let i = index">
+          <span [class.text-warning]="f">{{ f ? '★' : '☆' }}</span>
+        </span>
+        <small class="text-muted"> ({{ heroe.metricas?.inteligencia }})</small>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <small class="text-muted">Fecha primer aparición: {{ heroe.aparicion }}</small>
+    <div class="d-grid gap-2">
+      <button (click)="verHeroe()" type="button" class="btn btn-outline-primary btn-block">
+        Ver mas...
+      </button>
+
+    </div>
+  </div>
+</div>

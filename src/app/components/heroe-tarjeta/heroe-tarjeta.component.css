@@ -1,0 +1,19 @@
+.card-img-top {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.card {
+  margin-bottom: 15px;
+  height: auto;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body {
+  flex: 1;
+}

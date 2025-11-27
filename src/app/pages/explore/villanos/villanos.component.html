@@ -1,0 +1,7 @@
+<section class="row animated fast">
+  <article class="row">
+      <div *ngFor="let villano of villanos; let i = index" class="col-3">
+        <app-heroe-tarjeta [heroe]="villano" [index]="villano.idx ?? i" [ruta]="'villano'" class="w-100"></app-heroe-tarjeta>
+      </div>
+  </article>
+</section>

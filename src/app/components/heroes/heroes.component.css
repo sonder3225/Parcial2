@@ -1,0 +1,22 @@
+.col-3 { 
+  padding: 8px; 
+}
+
+:host {
+  display: block;
+  padding-bottom: 200px; /* keep extra scroll space for heroes page only */
+}
+
+/* Page-specific override: make images smaller inside hero page only */
+::ng-deep app-heroe-tarjeta .card-img-top {
+  max-height: 110px;
+  width: 70%;
+  object-fit: cover;
+  display: block;
+  margin: 10px auto;
+  border-radius: 6px;
+}
+
+::ng-deep app-heroe-tarjeta .card {
+  min-height: 360px;
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "batman",
+    "name": "Batman",
+    "aliases": ["Bruce Wayne", "The Dark Knight"],
+    "universe": "DC",
+    "affiliation": "Hero",
+    "powerStats": { "intelligence": 95, "strength": 30, "speed": 30 },
+    "powers": ["Detective skills", "Martial arts"],
+    "weaknesses": ["Human limits"],
+    "firstAppearance": 1939,
+    "rating": 4.7,
+    "image": "assets/img/batman.jpg",
+    "links": { "wiki": "https://en.wikipedia.org/wiki/Batman" }
+  },
+  {
+    "id": "joker",
+    "name": "Joker",
+    "aliases": ["Clown Prince of Crime"],
+    "universe": "DC",
+    "affiliation": "Villain",
+    "powerStats": { "intelligence": 85, "strength": 20, "speed": 25 },
+    "powers": ["Manipulation", "Chemistry", "Trickery"],
+    "weaknesses": ["Psychological instability"],
+    "firstAppearance": 1940,
+    "rating": 4.5,
+    "image": "assets/img/joker.jpg",
+    "links": { "wiki": "https://en.wikipedia.org/wiki/Joker_(character)" }
+  },
+  {
+    "id": "spiderman",
+    "name": "Spider-Man",
+    "aliases": ["Peter Parker"],
+    "universe": "Marvel",
+    "affiliation": "Hero",
+    "powerStats": { "intelligence": 80, "strength": 55, "speed": 65 },
+    "powers": ["Wall-crawling", "Spider sense", "Super agility"],
+    "weaknesses": ["Responsibility burden"],
+    "firstAppearance": 1962,
+    "rating": 4.8,
+    "image": "assets/img/spiderman.jpg",
+    "links": { "wiki": "https://en.wikipedia.org/wiki/Spider-Man" }
+  },
+  {
+    "id": "thanos",
+    "name": "Thanos",
+    "aliases": ["The Mad Titan"],
+    "universe": "Marvel",
+    "affiliation": "Villain",
+    "powerStats": { "intelligence": 75, "strength": 100, "speed": 40 },
+    "powers": ["Super strength", "Cosmic energy manipulation"],
+    "weaknesses": ["Hubris"],
+    "firstAppearance": 1973,
+    "rating": 4.9,
+    "image": "assets/img/thanos.jpg",
+    "links": { "wiki": "https://en.wikipedia.org/wiki/Thanos" }
+  }
+]

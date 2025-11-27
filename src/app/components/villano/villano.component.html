@@ -1,0 +1,85 @@
+<h1 class="animated fadeIn"> {{ villano.nombre | uppercase }}</h1>
+<hr>
+<section class=" row animated fadeIn fast">
+ <article class="col-4 text-center">
+  <img class="img-fluid hero-detail-img" [src]="villano.img" [alt]="villano.nombre" loading="lazy" decoding="async">
+   <br><br>
+   <a [routerLink]="['/villanos']" class="btn btn-outline-danger btn-block">Regresar</a>
+   <button (click)="toggleFavorito()" 
+           [class]="esFavorito ? 'btn btn-warning btn-block mt-2' : 'btn btn-outline-warning btn-block mt-2'">
+     {{ esFavorito ? '⭐ Favorito' : '☆ Agregar Favorito' }}
+   </button>
+  <button (click)="share()" class="btn btn-outline-secondary btn-block mt-2">🔗 Compartir</button>
+  <div *ngIf="shareMessage" class="mt-2 small text-success">{{ shareMessage }}</div>
+ </article>
+ <article class="col-8">
+    <h3>{{ villano.nombre }}</h3>
+      <hr>
+
+      <section>
+        <h5>Habilidades</h5>
+        <div *ngIf="villano.habilidades?.length; else sinHabilidadesVillano">
+          <ul>
+            <li *ngFor="let h of villano.habilidades">{{ h }}</li>
+          </ul>
+        </div>
+        <ng-template #sinHabilidadesVillano>
+          <p>Sin habilidades especificadas.</p>
+        </ng-template>
+      </section>
+
+      <section class="mt-3">
+        <h5>Métricas</h5>
+        <div *ngIf="villano.metricas; else sinMetricasVillano">
+          <ul class="list-unstyled">
+            <li>
+              <div>Fuerza:
+                <span *ngFor="let s of filledStars(villano.metricas?.fuerza)">
+                  <span [class.text-warning]="s">{{ s ? '★' : '☆' }}</span>
+                </span>
+                <small class="text-muted"> ({{ villano.metricas?.fuerza }})</small>
+              </div>
+            </li>
+            <li>
+              <div>Velocidad:
+                <span *ngFor="let s of filledStars(villano.metricas?.velocidad)">
+                  <span [class.text-warning]="s">{{ s ? '★' : '☆' }}</span>
+                </span>
+                <small class="text-muted"> ({{ villano.metricas?.velocidad }})</small>
+              </div>
+            </li>
+            <li>
+              <div>Inteligencia:
+                <span *ngFor="let s of filledStars(villano.metricas?.inteligencia)">
+                  <span [class.text-warning]="s">{{ s ? '★' : '☆' }}</span>
+                </span>
+                <small class="text-muted"> ({{ villano.metricas?.inteligencia }})</small>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <ng-template #sinMetricasVillano>
+          <p>Sin métricas disponibles.</p>
+        </ng-template>
+      </section>
+
+      <section class="mt-3">
+        <h5>Debilidad</h5>
+        <p *ngIf="villano.debilidades?.length; else sinDebilVillano">{{ villano.debilidades[0] }}</p>
+        <ng-template #sinDebilVillano>
+          <p>Sin debilidad conocida.</p>
+        </ng-template>
+      </section>
+
+      <hr>
+      <p>
+        {{ villano.bio }}
+      </p>
+    <article>
+      <img *ngIf=" villano.casa == 'DC' " src="/img/dc-logo.jpg" alt="" loading="lazy" decoding="async">
+      <img *ngIf="villano.casa == 'Marvel'" src="/img/marvel-logo.png" alt="" loading="lazy" decoding="async">
+    </article>
+
+ </article>
+
+</section>

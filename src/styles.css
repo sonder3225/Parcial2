@@ -1,0 +1,85 @@
+/* You can add global styles to this file, and also import other style files */
+.main-container{
+    margin-top: 20px;
+}
+
+.animated {
+    -webkit-animation-duration: 1s;
+    animation-duration: 1s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+  }
+
+  .fast {
+    -webkit-animation-duration: 0.4s;
+    animation-duration: 0.4s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  .fadeIn {
+    animation-name: fadeIn;
+  }
+
+  :root{
+    --app-font-size: 16px;
+  }
+
+  html{
+    font-size: var(--app-font-size);
+  }
+
+  /* Reset default body margin so full-bleed elements align to viewport edges */
+  body {
+    margin: 0;
+  }
+
+  /* Prevent any horizontal scrolling globally to keep full-bleed elements flush */
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body.dark-theme{
+    background-color: #0f1720;
+    color: #ffffff;
+  }
+
+  /* Ensure most text becomes readable in dark mode */
+  body.dark-theme, body.dark-theme .container, body.dark-theme .card, body.dark-theme .card * {
+    color: #ffffff;
+  }
+
+  body.dark-theme a { color: #93c5fd; }
+  body.dark-theme .text-muted { color: rgba(255,255,255,0.65) !important; }
+
+  /* tweak some common elements under dark mode */
+  body.dark-theme .card{ background-color: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.06); }
+  body.dark-theme .navbar, body.dark-theme .bottom-nav{ background: rgba(10,10,10,0.6) !important; }
+
+
+  /* Make images, pictures and svg responsive by default */
+  img, picture, svg, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Utility classes */
+  .img-fluid { width: 100%; height: auto; display: block; }
+  .img-center { display: block; margin-left: auto; margin-right: auto; }
+  .img-cover { width: 100%; height: 100%; object-fit: cover; }
+  .img-contain { width: 100%; height: 100%; object-fit: contain; }
+
+  /* Small helper to limit image height (useful for thumbnails) */
+  .img-max-h-110 { max-height: 110px; }
+

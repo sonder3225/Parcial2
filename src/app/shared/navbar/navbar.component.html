@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="heroes">Heroes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="about">Sobre Nosotros</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="villanos">Villanos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="favoritos">Favoritos</a>
+        </li>
+      </ul>
+      <form class="d-flex align-items-center" role="search" (submit)="buscarHeroe(buscarTexto.value); $event.preventDefault();">
+        <input class="form-control me-2" type="search" placeholder="Buscar heroe" aria-label="Search" #buscarTexto />
+        <div class="me-2 d-flex align-items-center position-relative">
+          <button class="btn btn-outline-secondary me-1" type="button" (click)="toggleFilters()" title="Filtrar">
+            <span class="hamburger">☰</span>
+          </button>
+          <div *ngIf="showFilters" class="card p-2" style="position:absolute; right:0; top:36px; z-index:50; min-width:160px;">
+            <div><strong>Universo</strong></div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="u-all" [checked]="selectedUniverses.length === 0" (change)="clearUniverses()">
+              <label class="form-check-label" for="u-all">Todos</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="u-marvel" [checked]="selectedUniverses.includes('marvel')" (change)="toggleUniverse('marvel', $event)">
+              <label class="form-check-label" for="u-marvel">Marvel</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="u-dc" [checked]="selectedUniverses.includes('dc')" (change)="toggleUniverse('dc', $event)">
+              <label class="form-check-label" for="u-dc">DC</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="u-avengers" [checked]="selectedUniverses.includes('avengers')" (change)="toggleUniverse('avengers', $event)">
+              <label class="form-check-label" for="u-avengers">Avengers</label>
+            </div>
+            <hr>
+            <div><strong>Ordenar</strong></div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" id="sort-none" name="sortMode" [checked]="sortMode === ''" (change)="setSort('')">
+              <label class="form-check-label" for="sort-none">Sin ordenar</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" id="sort-az" name="sortMode" [checked]="sortMode === 'az'" (change)="setSort('az')">
+              <label class="form-check-label" for="sort-az">Nombre A → Z</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" id="sort-rating" name="sortMode" [checked]="sortMode === 'rating'" (change)="setSort('rating')">
+              <label class="form-check-label" for="sort-rating">Ordenar por rating</label>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="sort-powers" [checked]="sortPowers" (change)="toggleSortPowers($event)">
+              <label class="form-check-label" for="sort-powers">Organizar por poderes (A → Z)</label>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline-success" type="submit">Buscar</button>
+      </form>
+    </div>
+  </div>
+</nav>

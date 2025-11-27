@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">heroes-villains</string>
+    <string name="title_activity_main">heroes-villains</string>
+    <string name="package_name">com.example.heroesvillains</string>
+    <string name="custom_url_scheme">com.example.heroesvillains</string>
+</resources>

@@ -1,0 +1,18 @@
+.bottom-nav {
+  backdrop-filter: blur(6px);
+}
+.bottom-nav .btn {
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.5rem;
+}
+.bottom-nav .btn:focus { outline: none; }
+.bottom-nav .small { font-size: 0.7rem; }
+.bottom-nav svg { width: 26px; height: 26px; display: block; margin: 0 auto; opacity: 0.6; transition: opacity 150ms ease, transform 150ms ease; color: #222; }
+.bottom-nav .btn:hover svg { opacity: 0.9; transform: translateY(-2px); }
+.bottom-nav .btn.active svg { opacity: 1; transform: translateY(-2px) scale(1.05); }
+.bottom-nav .btn.active { color: #0d6efd; }
+.bottom-nav { background: rgba(255,255,255,0.7); }

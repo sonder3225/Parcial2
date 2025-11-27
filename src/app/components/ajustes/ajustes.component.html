@@ -1,0 +1,16 @@
+<div class="ajustes p-3">
+  <h2>Ajustes</h2>
+  <p>Opciones de la aplicación.</p>
+  <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" id="darkMode" [(ngModel)]="darkMode" (change)="toggleDark()">
+    <label class="form-check-label" for="darkMode">Modo oscuro</label>
+  </div>
+  <div class="mt-3">
+    <label for="fontSize" class="form-label">Tamaño de fuente</label>
+    <select id="fontSize" class="form-select" [(ngModel)]="fontSize" (change)="onFontChange()">
+      <option *ngFor="let f of fontOptions" [value]="f.value">{{ f.label }}</option>
+    </select>
+    <div class="mt-2 small text-muted">Vista previa: <span [style.fontSize]="fontSize">Este es un texto de ejemplo</span></div>
+  </div>
+  <p class="mt-3"><small class="text-muted">Más opciones próximamente...</small></p>
+</div>

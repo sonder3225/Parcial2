@@ -1,0 +1,22 @@
+<nav class="bottom-nav navbar fixed-bottom bg-light border-top">
+  <div class="container d-flex justify-content-around py-2">
+    <button [class.active]="isActive('explorar')" class="btn btn-link text-decoration-none text-center" (click)="go('explorar')">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 3l8 7h-3v8h-10v-8h-3z" fill="currentColor" />
+      </svg>
+      <div class="small">Explorar</div>
+    </button>
+    <button [class.active]="isActive('favoritos')" class="btn btn-link text-decoration-none text-center" (click)="go('favoritos')">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4 8 4 9.5 5 10.44 6.1 11.38 5 12.88 4 14.5 4 17 4 19 6 19 8.5c0 3.78-3.4 6.86-8.55 11.54z" fill="currentColor"/>
+      </svg>
+      <div class="small">Favoritos</div>
+    </button>
+    <button [class.active]="isActive('ajustes')" class="btn btn-link text-decoration-none text-center" (click)="go('ajustes')">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46a.5.5 0 0 0-.6-.22l-2.49 1a7.007 7.007 0 0 0-1.69-.98l-.38-2.65A.5.5 0 0 0 13 2h-4a.5.5 0 0 0-.5.42l-.38 2.65c-.6.24-1.17.56-1.69.98l-2.49-1a.5.5 0 0 0-.6.22l-2 3.46c-.12.22-.07.49.12.64L4.57 11c-.04.32-.07.65-.07.98s.03.66.07.98L2.46 14.59a.5.5 0 0 0-.12.64l2 3.46c.14.24.44.34.7.22l2.49-1c.52.42 1.09.74 1.69.98l.38 2.65c.05.28.28.48.56.48h4c.28 0 .51-.2.56-.48l.38-2.65c.6-.24 1.17-.56 1.69-.98l2.49 1c.26.12.56.02.7-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" fill="currentColor"/>
+      </svg>
+      <div class="small">Ajustes</div>
+    </button>
+  </div>
+</nav>

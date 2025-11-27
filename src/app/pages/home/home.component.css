@@ -1,0 +1,134 @@
+
+
+.home-bg{
+	display: flex;
+	align-items: stretch;
+	justify-content: center;
+	width: 100%; /* use 100% to avoid 100vw scrollbar issues */
+	height: 100vh;
+	min-height: 100vh;
+	padding: 0;
+	box-sizing: border-box;
+	background: var(--app-bg, inherit);
+	color: var(--app-text-color, #111);
+	position: relative;
+	overflow-x: hidden; /* prevent horizontal scrolling while keeping vertical overflow */
+}
+
+.home-image{
+	position: absolute;
+	right: 0; /* anchor the image container to the right edge */
+	bottom: 0;
+	top: 0;
+	height: 100%;
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-end;
+	padding: 0;
+	box-sizing: border-box;
+	pointer-events: none;
+}
+
+.home-image img{
+	position: fixed;   /* pin the image to the viewport's right-bottom edge */
+	right: 0;
+	bottom: 0;          /* anchor to bottom so it doesn't move upward on resize */
+	display: block;
+	width: auto;
+	height: auto;
+	max-height: 100vh;  /* limit height to viewport */
+	max-width: 100vw;   /* don't overflow horizontally */
+	object-fit: contain; /* show whole image */
+	object-position: right bottom;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.home-content{
+	flex: 1 1 50%;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	padding: 3rem 4rem;
+	position: relative;
+	z-index: 3;
+}
+
+.home-image::after{
+	content: "";
+	position: absolute;
+	left: 0; top: 0; bottom: 0;
+	width: 100%;
+	pointer-events: none;
+	background: linear-gradient(to left, rgba(0,0,0,0.18), rgba(0,0,0,0));
+}
+
+.home-copy{
+	max-width: 560px;
+	color: #fff;
+	text-align: left;
+}
+
+.home-title{
+	font-size: clamp(2rem, 6vw, 4.5rem);
+	line-height: 1.02;
+	margin: 0 0 0.6rem 0;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	text-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+.home-subtle{
+	margin: 0 0 1.4rem 0;
+	color: rgba(255,255,255,0.9);
+	font-size: 1.05rem;
+}
+
+.btn-explore{
+	background: linear-gradient(180deg,#ff7a00,#ff5a00);
+	color: #fff;
+	border: none;
+	padding: 0.9rem 1.5rem;
+	font-size: 1.05rem;
+	border-radius: 8px;
+	cursor: pointer;
+	box-shadow: 0 6px 18px rgba(255,90,0,0.28);
+	transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-explore:hover{ transform: translateY(-3px); box-shadow: 0 10px 26px rgba(255,90,0,0.34); }
+
+@media(max-width: 767px){
+	.home-content{ padding: 1.25rem; }
+	.home-copy{ max-width: 100%; }
+	.home-title{ font-size: 2rem; text-align: center; }
+	.home-subtle{ text-align: center; }
+	.btn-explore{ display: block; margin: 1rem auto 0 auto; }
+}
+
+@media(min-width: 1200px){
+	.home-image img{ transform: translateZ(0); }
+}
+
+@media(max-width: 767px){
+	.home-bg{ flex-direction: column; }
+	.home-image{ flex: 0 0 auto; width: 100%; }
+	.home-image img{ max-height: 50vh; width: 100%; height: auto; object-fit: cover; }
+	.home-image::after{ display: none; }
+	.home-content{ padding: 1.25rem; }
+}
+
+.no-scroll-home{
+	overflow: hidden !important;
+	height: 100vh !important;
+}
+
+/* When body has the no-scroll-home class, lock the home container so no scrolling is possible */
+body.no-scroll-home .home-bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 100vh;
+	overflow: hidden;
+}

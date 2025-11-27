@@ -1,0 +1,24 @@
+<div class="container mt-3">
+  <h2>Favoritos</h2>
+  <hr />
+  <div *ngIf="favoritos?.length; else none">
+    <div class="list-group">
+      <div *ngFor="let f of favoritos" class="list-group-item d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center">
+          <img *ngIf="f.img" [src]="f.img" alt="" loading="lazy" decoding="async" style="width:48px;height:48px;object-fit:cover;margin-right:12px;border-radius:4px;">
+          <div>
+            <div class="fw-bold">{{ f.nombre }}</div>
+            <small class="text-muted">{{ f.ruta }}</small>
+          </div>
+        </div>
+        <div>
+          <button class="btn btn-sm btn-primary me-2" (click)="ir(f)">Ir</button>
+          <button class="btn btn-sm btn-outline-danger" (click)="eliminar(f)">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-template #none>
+    <p>No tienes favoritos todavía.</p>
+  </ng-template>
+</div>

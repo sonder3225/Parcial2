@@ -1,0 +1,23 @@
+.col-3 {
+  padding: 8px;
+}
+
+:host {
+  display: block;
+  margin-bottom: 80px;
+  padding-bottom: 0;
+}
+
+/* Page-specific override: make images smaller inside villanos page only */
+::ng-deep app-heroe-tarjeta .card-img-top {
+  max-height: 110px;
+  width: 70%;
+  object-fit: cover;
+  display: block;
+  margin: 10px auto;
+  border-radius: 6px;
+}
+
+::ng-deep app-heroe-tarjeta .card {
+  min-height: 360px;
+}
